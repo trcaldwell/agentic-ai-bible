@@ -19,6 +19,7 @@ import time
 import json
 import anthropic
 from tavily import TavilyClient
+from typing import Any, Callable
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -30,7 +31,7 @@ MODELS = [
 ]
 
 # Single tool exposed to the model; executed via Tavily below.
-TOOLS = [
+TOOL_SCHEMAS = [
     {
         "name": "search_news",
         "description": (
@@ -60,6 +61,20 @@ OUTPUT_SCHEMA = {
     ]
 }
 
+def search_news(query: str, days_back: int) -> list:
+    # Tool implementation; the loop runs it when the model emits a tool_use for it.
+    return TavilyClient().search(
+        query=query,
+        topic="news",  # `days` only applies to the news topic
+        max_results=5,
+        days=min(int(days_back), 90),
+    )["results"]
+
+# Tool name (as the model sees it) -> Python function.
+TOOL_FUNCS: dict[str, Callable[..., Any]] = {
+    "search_news": search_news,
+}
+
 def run_research_agent(model: str, company: str) -> dict:
     client = anthropic.Anthropic()
     tavily = TavilyClient()
@@ -82,7 +97,7 @@ def run_research_agent(model: str, company: str) -> dict:
             model=model,
             max_tokens=16000,
             system=system,
-            tools=TOOLS,
+            tools=TOOL_SCHEMAS,
             messages=messages,
         )
         input_tokens += response.usage.input_tokens
@@ -113,12 +128,7 @@ def run_research_agent(model: str, company: str) -> dict:
         messages.append({"role": "assistant", "content": response.content})
         tool_results = []
         for call in tool_calls:  # ③ execute all tool calls returned in this step
-            articles = tavily.search(
-                query=call.input["query"],
-                topic="news",
-                max_results=5,
-                days=min(int(call.input["days_back"]), 90),
-            )["results"]
+            articles = TOOL_FUNCS[call.name](**call.input)
             tool_results.append({
                 "type": "tool_result",
                 "tool_use_id": call.id,
