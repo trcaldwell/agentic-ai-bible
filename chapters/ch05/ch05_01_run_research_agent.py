@@ -2,30 +2,34 @@
 Chapter 5 — LLMs as Reasoning Engines — Example 1
 The Agentic AI Bible (Revised & Expanded Edition 2026)
 Companion repository: github.com/agentic-ai-bible/code
-
+ 
 Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=your_key_here
+ 
 Run:
-    python ch05_01_run_research_agent.py
+python ch05_01_run_research_agent.py
 """
 # ch05_model_profile.py
-# Tested against Claude Haiku 3.5, Claude Sonnet 4.6, Claude Opus 4.1,
-# Anthropic SDK 0.49.0, as of April 2026.
+# Profiles Claude Haiku 5.5, Claude Sonnet 5.5 and Claude Opus 5.5.
+# (Haiku 3.5 and Opus 4.1, used originally, are retired.)
 # Requires: anthropic>=0.49, tavily-python>=0.5
 
 import time
 import json
 import anthropic
 from tavily import TavilyClient
+from dotenv import load_dotenv
+load_dotenv()
 
+# Models to profile on the same task (latency / tokens / quality).
 MODELS = [
-    "claude-haiku-3-5-20241022",    # small, fast, cheap
-    "claude-sonnet-4-6-20250514",   # mid-tier, balanced
-    "claude-opus-4-1-20250514",     # frontier, expensive
+    "claude-haiku-5-5",   # small, fast, cheap
+    "claude-sonnet-5-5",  # mid-tier, balanced
+    # "claude-opus-5-5",    # frontier, expensive
 ]
 
+# Single tool exposed to the model; executed via Tavily below.
 TOOLS = [
     {
         "name": "search_news",
@@ -44,6 +48,7 @@ TOOLS = [
     }
 ]
 
+# Output contract, injected into the system prompt.
 OUTPUT_SCHEMA = {
     "events": [
         {
@@ -58,7 +63,7 @@ OUTPUT_SCHEMA = {
 def run_research_agent(model: str, company: str) -> dict:
     client = anthropic.Anthropic()
     tavily = TavilyClient()
-    messages = []
+    messages = []  # conversation = agent state
     start = time.time()
     input_tokens = 0
     output_tokens = 0
@@ -71,10 +76,11 @@ def run_research_agent(model: str, company: str) -> dict:
     )
     messages.append({"role": "user", "content": f"Research recent financial news about {company}."})
 
+    # Agent loop: model reasons -> calls tools -> sees results -> repeats until done.
     for _ in range(8):  # ① iteration budget caps the loop
         response = client.messages.create(
             model=model,
-            max_tokens=2048,
+            max_tokens=16000,
             system=system,
             tools=TOOLS,
             messages=messages,
@@ -83,6 +89,7 @@ def run_research_agent(model: str, company: str) -> dict:
         output_tokens += response.usage.output_tokens
 
         if response.stop_reason == "end_turn":  # ② model decided it was done
+            # Try to parse the final answer; success exits the loop.
             for block in response.content:
                 if hasattr(block, "text"):
                     try:
@@ -100,7 +107,7 @@ def run_research_agent(model: str, company: str) -> dict:
             break
 
         tool_calls = [b for b in response.content if b.type == "tool_use"]
-        if not tool_calls:
+        if not tool_calls:  # neither done nor acting: stop
             break
 
         messages.append({"role": "assistant", "content": response.content})
@@ -108,8 +115,9 @@ def run_research_agent(model: str, company: str) -> dict:
         for call in tool_calls:  # ③ execute all tool calls returned in this step
             articles = tavily.search(
                 query=call.input["query"],
+                topic="news",
                 max_results=5,
-                days=call.input["days_back"],
+                days=min(int(call.input["days_back"]), 90),
             )["results"]
             tool_results.append({
                 "type": "tool_result",
@@ -122,9 +130,6 @@ def run_research_agent(model: str, company: str) -> dict:
 
 if __name__ == '__main__':
     import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = run_research_agent('What are the latest trends in AI?')
-        print(result)
+    # Profile each model on the same company.
+    for m in MODELS:
+        print(json.dumps(run_research_agent(m, 'Nvidia'), indent=2))

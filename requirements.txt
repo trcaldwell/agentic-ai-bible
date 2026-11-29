@@ -1,6 +1,9 @@
 # Core LLM SDKs
-anthropic==0.49.0
+anthropic==2.14.0
 openai==1.109.1
+
+# Web search (ch05, ch07, ch08, ch09)
+tavily-python==0.8.5
 
 # Agent frameworks (optional — only needed for Appendix C examples)
 langchain==0.3.0
@@ -22,6 +25,7 @@ httpx==0.27.0
 tenacity==8.3.0
 structlog==24.1.0
 rich==13.7.0
+python-dotenv==1.2.4
 
 # Testing
 pytest==8.2.0
