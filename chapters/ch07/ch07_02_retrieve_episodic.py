@@ -64,12 +64,14 @@ def summarize_session(messages: list[dict]) -> str:  # session summarization
         "Be specific. Do not summarize vaguely. Output plain text, max 300 words."
     )
     response = client.messages.create(
-        model="claude-haiku-3-5-20241022",  # cheaper model for summarization
-        max_tokens=512,
+        model="claude-haiku-5-5",  # cheaper model for summarization
+        max_tokens=2048,  # headroom for thinking plus the ~300-word summary
+        output_config={"effort": "low"},  # simple extraction task; keep thinking light
         system=summary_prompt,
         messages=[{"role": "user", "content": json.dumps(messages)}],
     )
-    return response.content[0].text
+    # Haiku 5.5 thinks by default, so content[0] may be a thinking block
+    return next((b.text for b in response.content if b.type == "text"), "")
 
 
 SEARCH_TOOL = {
@@ -89,6 +91,12 @@ SEARCH_TOOL = {
     },
 }
 
+
+def search_news(query: str, days_back: int) -> str:
+    articles = tavily.search(query=query, max_results=5, days=days_back)["results"]
+    return json.dumps(articles)
+
+TOOL_HANDLERS = {"search_news": search_news}
 
 def run_research_session(user_message: str, user_id: str) -> str:
     session_id = str(uuid.uuid4())
@@ -116,7 +124,7 @@ def run_research_session(user_message: str, user_id: str) -> str:
 
     for _ in range(10):
         response = client.messages.create(
-            model="claude-sonnet-4-6-20250514",
+            model="claude-sonnet-4-6",
             max_tokens=2048,
             system=system,
             tools=[SEARCH_TOOL],
@@ -132,25 +140,28 @@ def run_research_session(user_message: str, user_id: str) -> str:
 
         messages.append({"role": "assistant", "content": response.content})
         all_messages.append({"role": "assistant", "content": str(response.content)})
+        tool_uses = [b for b in response.content if b.type == "tool_use"]
         tool_results = []
-        for block in response.content:
-            if block.type == "tool_use":
-                articles = tavily.search(
-                    query=block.input["query"],
-                    max_results=5,
-                    days=block.input["days_back"],
-                )["results"]
-                result_text = json.dumps(articles)
-                tool_results.append({
-                    "type": "tool_result",
-                    "tool_use_id": block.id,
-                    "content": result_text,
-                })
-                all_messages.append({"role": "tool", "content": result_text})
+        for tu in tool_uses:
+            handler = TOOL_HANDLERS.get(tu.name)
+            if handler is None:
+                # Every tool_use needs a matching tool_result, so report unknown tools as errors
+                tool_results.append({"type": "tool_result", "tool_use_id": tu.id,
+                                     "content": f"Unknown tool: {tu.name}", "is_error": True})
+                continue
+            try:
+                result_text = handler(**tu.input)
+            except Exception as e:  # e.g. a Tavily timeout; let the model see it and recover
+                tool_results.append({"type": "tool_result", "tool_use_id": tu.id,
+                                     "content": f"Tool error: {e}", "is_error": True})
+                continue
+            tool_results.append({"type": "tool_result", "tool_use_id": tu.id, "content": result_text})
+            all_messages.append({"role": "tool", "content": result_text})
+        # Send all results back in one user message so parallel tool calls keep working
         messages.append({"role": "user", "content": tool_results})
 
     return "Session exceeded iteration budget."
 
 if __name__ == '__main__':
-    result = retrieve_episodic('example task query', user_id='demo_user')
+    result = run_research_session('example task query', user_id='demo_user')
     print(result)
