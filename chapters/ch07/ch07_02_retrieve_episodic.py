@@ -152,5 +152,5 @@ def run_research_session(user_message: str, user_id: str) -> str:
     return "Session exceeded iteration budget."
 
 if __name__ == '__main__':
-    result = retrieve_episodic('example task query')
+    result = retrieve_episodic('example task query', user_id='demo_user')
     print(result)
