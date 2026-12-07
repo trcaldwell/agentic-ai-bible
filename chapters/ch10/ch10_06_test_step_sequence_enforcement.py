@@ -1,22 +1,17 @@
 """
 Chapter 10 — Single-Agent Patterns — Example 6
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch10_06_make_user_msg.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch10_test_returns_step_machine.py
 # Unit tests for the returns step machine workflow.
 # Run with: python -m pytest ch10_test_returns_step_machine.py -v
 
 import pytest
-from copy import deepcopy
-from ch10_returns_step_machine import (
+from types import SimpleNamespace
+from unittest.mock import Mock
+from ch10_05_returns_step_machine import (
     ReturnState, ReturnStep, handle_return_request, RETURN_TOOLS_BY_STEP
 )
 
@@ -70,7 +65,11 @@ class TestStepSequenceEnforcement:
             make_user_msg("I want to return my order"),
             make_user_msg("yes, please proceed"),
         ]
-        _, new_state = handle_return_request(history, state)
+        client = Mock()
+        client.messages.create.return_value = SimpleNamespace(
+            stop_reason="end_turn", content=[SimpleNamespace(text="Ready to initiate.")]
+        )
+        _, new_state = handle_return_request(history, state, client=client)
         # After affirmative, state must advance past CONFIRM_WITH_CUSTOMER.
         assert new_state.current_step != ReturnStep.CONFIRM_WITH_CUSTOMER
         assert new_state.customer_confirmed is True
@@ -98,12 +97,3 @@ class TestStepSequenceEnforcement:
         for step, expected_tools in expected.items():
             actual = {t["name"] for t in RETURN_TOOLS_BY_STEP.get(step, [])}
             assert actual == expected_tools, f"Tool mismatch at step {step}"
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = make_user_msg('example')
-        print(result)

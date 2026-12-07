@@ -1,14 +1,8 @@
 """
 Chapter 10 — Single-Agent Patterns — Example 5
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch10_05_ReturnStep.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch10_returns_step_machine.py
 # Tested against Claude Sonnet 4.6, Anthropic SDK 0.49.0, April 2026.
@@ -20,7 +14,7 @@ from enum import Enum
 from typing import Optional
 import anthropic
 
-client = anthropic.Anthropic()
+
 
 class ReturnStep(str, Enum):
     VERIFY_ORDER = "verify_order"
@@ -75,7 +69,7 @@ def step_system_prompt(state: ReturnState) -> str:
         f"Complete the current step, then respond with STEP_COMPLETE if the step is done."
     )
 
-def handle_return_request(conversation_history: list[dict], state: ReturnState) -> tuple[str, ReturnState]:
+def handle_return_request(conversation_history: list[dict], state: ReturnState, *, client=None) -> tuple[str, ReturnState]:
     """Execute one step of the returns workflow and advance the state if complete."""
     if state.current_step == ReturnStep.COMPLETE:
         return "Your return has been initiated. You will receive a confirmation email shortly.", state
@@ -83,7 +77,9 @@ def handle_return_request(conversation_history: list[dict], state: ReturnState) 
     if state.current_step == ReturnStep.CONFIRM_WITH_CUSTOMER:
         # This step is handled by conversation, not a tool call
         last_user_message = next((m["content"] for m in reversed(conversation_history) if m["role"] == "user"), "")
-        affirmative = any(word in last_user_message.lower() for word in ["yes", "confirm", "proceed", "go ahead"])
+        affirmative = last_user_message.lower().strip(" .!") in {
+            "yes", "confirm", "proceed", "go ahead", "yes, please proceed"
+        }
         if affirmative:
             state.customer_confirmed = True
             state.current_step = ReturnStep.INITIATE_RETURN
@@ -94,6 +90,9 @@ def handle_return_request(conversation_history: list[dict], state: ReturnState) 
     system = step_system_prompt(state)
     messages = list(conversation_history)
 
+    if client is None:
+        client = anthropic.Anthropic()
+    step_observed = False
     for _ in range(4):  # tight per-step budget
         response = client.messages.create(
             model="claude-sonnet-4-6-20250514",
@@ -104,7 +103,7 @@ def handle_return_request(conversation_history: list[dict], state: ReturnState) 
         )
         if response.stop_reason == "end_turn":
             text = next((b.text for b in response.content if hasattr(b, "text")), "")
-            if "STEP_COMPLETE" in text:
+            if "STEP_COMPLETE" in text and step_observed:
                 # Advance the state machine to the next step
                 steps = list(ReturnStep)
                 idx = steps.index(state.current_step)
@@ -115,6 +114,8 @@ def handle_return_request(conversation_history: list[dict], state: ReturnState) 
         tool_results = []
         for block in response.content:
             if block.type == "tool_use":
+                if block.name not in {tool["name"] for tool in tools}:
+                    return "Unexpected tool for this step. Escalating for review.", state
                 if block.name == "get_order_by_id":
                     state.order_id = block.input.get("order_id")
                     result = json.dumps({"success": True, "data": {"id": state.order_id, "product": "blue kettle", "status": "delivered"}})
@@ -124,16 +125,11 @@ def handle_return_request(conversation_history: list[dict], state: ReturnState) 
                     state.eligible = True
                 else:
                     result = json.dumps({"success": True, "data": {"return_id": "RET-8821", "status": "initiated"}})
+                step_observed = True
                 tool_results.append({"type": "tool_result", "tool_use_id": block.id, "content": result})
         messages.append({"role": "user", "content": tool_results})
 
     return "Could not complete the current step. Escalating to a human agent.", state
 
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = step_system_prompt(None)
-        print(result)
+if __name__ == "__main__":
+    print(step_system_prompt(ReturnState()))

@@ -1,15 +1,12 @@
 """
 Chapter 10 — Single-Agent Patterns — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch10_02_validate_response.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+import json
+import anthropic
+
 # ch10_validator.py (fragment)
 
 VALIDATOR_SYSTEM = """You are a quality reviewer for customer support responses.
@@ -23,7 +20,7 @@ Output: {"pass": false, "reason": "<specific rule violated>"} if any rule is vio
 
 def validate_response(customer_message: str, agent_response: str) -> tuple[bool, str]:
     """Validate agent response before returning to user. Returns (passed, response_or_reason)."""
-    check = client.messages.create(
+    check = anthropic.Anthropic().messages.create(
         model="claude-haiku-3-5-20241022",  # cheap model for validation
         max_tokens=64,
         system=VALIDATOR_SYSTEM,
