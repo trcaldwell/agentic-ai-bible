@@ -1,15 +1,11 @@
 """
 Chapter 11 — Multi-Agent Systems — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch11_02_Fact.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from ch11_01_supervisor_worker import EXTRACTOR_SYSTEM, RESEARCHER_SYSTEM, WRITER_SYSTEM
+
 # ch11_pipeline_typed.py
 # Typed pipeline with inter-stage schema validation.
 # Requires: anthropic>=0.49, pydantic>=2.0
