@@ -1,15 +1,11 @@
 """
 Chapter 6 — Tool Use and Function Calling — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch06_03_search_orders_by_product.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from ch06_02_tool_result import ORDERS, ToolResult
+
 # ch06_debug_cycle.py (additions to ch06_tool_set.py)
 # Same pinned versions as ch06_tool_set.py.
 
