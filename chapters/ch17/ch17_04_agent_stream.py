@@ -1,14 +1,8 @@
 """
 Chapter 17 — Cost, Latency, and Performance — Example 4
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch17_04_agent_stream.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # Tested with Python 3.11, openai==1.14.0, flask==3.0.2
 # Streaming agent response to reduce perceived latency
@@ -57,11 +51,5 @@ def agent_stream():
         mimetype='text/event-stream',
         headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'}
     )
-
-if __name__ == '__main__':
-    import asyncio, os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        asyncio.run(agent_stream('Hello, what can you do?'))
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)
