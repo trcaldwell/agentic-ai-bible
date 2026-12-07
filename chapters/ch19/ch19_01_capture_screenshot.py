@@ -1,14 +1,8 @@
 """
 Chapter 19 — Computer-Use and Browser Agents — Example 1
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch19_01_capture_screenshot.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 import anthropic
 import base64
@@ -142,8 +136,5 @@ def run_computer_use_agent(task: str, max_steps: int = 50) -> str:
             messages.append({"role": "user", "content": tool_results})
 
     return "Max steps reached without task completion."
-
-if __name__ == '__main__':
-    import asyncio
-    asyncio.run(capture_screenshot('https://example.com', '/tmp/screenshot.png'))
-    print('Screenshot saved to /tmp/screenshot.png')
+if __name__ == "__main__":
+    print("This listing requires a configured desktop. See the chapter notes before calling its functions.")
