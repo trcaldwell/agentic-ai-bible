@@ -10,6 +10,8 @@ Setup:
 Run:
     python ch21_02_ExtractedFact.py
 """
+import re
+
 import json
 from datetime import datetime, timedelta
 from dataclasses import dataclass, field
