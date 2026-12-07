@@ -1,14 +1,8 @@
 """
 Chapter 18 — Deployment and SRE — Example 1
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch18_01_CanaryConfig.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # Tested with Python 3.11, redis==5.0.1
 # Canary rollout with automated quality gate for agent deployments
