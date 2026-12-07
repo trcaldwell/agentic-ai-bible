@@ -1,15 +1,12 @@
 """
 Chapter 9 — Model Context Protocol — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch09_03_mcp_tool_to_anthropic.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+import sys
+from pathlib import Path
+
 # ch09_mcp_client.py
 # Tested against mcp[cli]>=1.5.0, anthropic>=0.49, as of April 2026.
 # Requires: mcp[cli]>=1.5, anthropic>=0.49
@@ -33,8 +30,8 @@ def mcp_tool_to_anthropic(tool) -> dict:
 
 async def run_agent_with_mcp_server(user_message: str) -> str:
     server_params = StdioServerParameters(
-        command="python",
-        args=["ch09_mcp_server.py"],
+        command=sys.executable,
+        args=[str(Path(__file__).with_name("ch09_02_mcp_server.py"))],
     )
 
     async with stdio_client(server_params) as (read, write):
