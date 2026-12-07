@@ -14,9 +14,9 @@ python chapters/ch21/alerts.py
 
 | Paperback | Reader exercise | What to check |
 | --- | --- | --- |
-| §21.2, p. 249 | Return eligibility | At 30 days the order qualifies. At 31 it falls outside the window. |
-| §21.3, p. 250 | Source corroboration | Two publications quoting one release count as one origin. |
-| §21.4, p. 251 | Alert redelivery | Two deliveries of e7 produce one SQLite queue row. |
+| Case 1. Can support draft a return approval? | Return eligibility | At 30 days the order qualifies. At 31 it falls outside the window. |
+| Case 2. Do two reports actually corroborate a claim? | Source corroboration | Two publications quoting one release count as one origin. |
+| Case 3. Can the alert worker survive a redelivery? | Alert redelivery | Two deliveries of e7 produce one SQLite queue row. |
 
 See the [Chapter 21 instructions](chapters/ch21/README.md) for all nine expected outputs and the optional Ollama adapter.
 

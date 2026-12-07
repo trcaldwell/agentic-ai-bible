@@ -1,8 +1,37 @@
-# Paperback filename guide
+# Paperback chapter and filename guide
 
-Some printed listings use working filenames. Follow the links to the corresponding source. A listing may be an excerpt, diagram or wire-format illustration.
+Use this guide with the unnumbered section headings in the paperback and Kindle editions. All paths start at the repository root.
 
-Exercise notes: [Chapter 1](chapters/ch01/solutions.md), [Chapter 2](chapters/ch02/solutions.md), [Chapter 3](chapters/ch03/solutions.md).
+| Chapter | Manuscript title | Companion material |
+| --- | --- | --- |
+| 1 | What Agentic AI Actually Is (and Isn't) | [Exercise notes](chapters/ch01/solutions.md) |
+| 2 | A Short, Honest History of Agents | [Exercise notes](chapters/ch02/solutions.md) |
+| 3 | The Anatomy of an Agent | [Chapter listings](chapters/ch03/README.md) |
+| 4 | When Not to Build an Agent | Reading and exercises in the manuscript. |
+| 5 | LLMs as Reasoning Engines | [Chapter listings](chapters/ch05/README.md) |
+| 6 | Tool Use and Function Calling | [Chapter listings](chapters/ch06/README.md) |
+| 7 | Memory: Short-term, Long-term, Episodic, Semantic | [Chapter listings](chapters/ch07/README.md) |
+| 8 | Planning and Decomposition | [Chapter listings](chapters/ch08/README.md) |
+| 9 | Model Context Protocol | [Chapter listings](chapters/ch09/README.md) |
+| 10 | Single-Agent Patterns | [Chapter listings](chapters/ch10/README.md) |
+| 11 | Multi-Agent Systems | [Chapter listings](chapters/ch11/README.md) |
+| 12 | Human-in-the-Loop and Human-on-the-Loop | [Chapter listings](chapters/ch12/README.md) |
+| 13 | Long-Running and Asynchronous Agents | [Chapter listings](chapters/ch13/README.md) |
+| 14 | Observability, Tracing, and Evaluation | [Chapter listings](chapters/ch14/README.md) |
+| 15 | Safety, Alignment, and Guardrails | [Chapter listings](chapters/ch15/README.md) |
+| 16 | Security: Prompt Injection, Tool Abuse, Data Exfiltration, Sandboxing | [Chapter listings](chapters/ch16/README.md) |
+| 17 | Cost, Latency, and Performance Engineering | [Chapter listings](chapters/ch17/README.md) |
+| 18 | Deployment Patterns and SRE for Agents | [Chapter listings](chapters/ch18/README.md) |
+| 19 | Computer-Use and Browser Agents | [Chapter listings](chapters/ch19/README.md) |
+| 20 | Coding Agents: How Claude Code, Cursor, and Devin Actually Work | [Chapter listings](chapters/ch20/README.md) |
+| 21 | Three Deep Case Studies | [Chapter listings](chapters/ch21/README.md) |
+| 22 | What Comes Next | Outlook chapter in the manuscript. |
+
+Appendices A, B, C and E contain setup instructions and reference material in the book. Appendix D contains design excerpts. Its [archived usage notes](appendix_d/production_research_agent.py) illustrate a historical command line. The [Chapter 21 research case](chapters/ch21/research.py) is runnable offline.
+
+## Earlier printing filenames
+
+Earlier printings used working names. The tables below link those names to the corresponding listing or identify a print-only example.
 
 ## Chapter 3 — The Anatomy of an Agent
 
@@ -24,8 +53,8 @@ Exercise notes: [Chapter 1](chapters/ch01/solutions.md), [Chapter 2](chapters/ch
 
 | Printed filename | Repository listing |
 | --- | --- |
-| `ch06_01_example_01.py` | [ch06_01_idempotency_example.py](chapters/ch06/ch06_01_idempotency_example.py) |
-| `ch06_03_search_orders_by_product.py` | [ch06_03_search_orders_by_product.py](chapters/ch06/ch06_03_search_orders_by_product.py) |
+| `ch06_01_example_01.py` | [ch06_02_tool_result.py](chapters/ch06/ch06_02_tool_result.py) |
+| `ch06_03_search_orders_by_product.py` | [Product search](chapters/ch06/ch06_03_search_orders_by_product.py) or [typed order and refund example](chapters/ch06/ch06_04_order_info.py), depending on the excerpt. |
 
 ## Chapter 7 — Memory: Short-term, Long-term, Episodic, Semantic
 
@@ -54,7 +83,7 @@ Exercise notes: [Chapter 1](chapters/ch01/solutions.md), [Chapter 2](chapters/ch
 | --- | --- |
 | `ch09_01_example_01.py` | [ch09_02_mcp_server.py](chapters/ch09/ch09_02_mcp_server.py) |
 | `ch09_02_list_tools.py` | [ch09_03_mcp_client.py](chapters/ch09/ch09_03_mcp_client.py) |
-| `ch09_03_mcp_tool_to_anthropic.py` | [ch09_03_mcp_client.py](chapters/ch09/ch09_03_mcp_client.py) |
+| `ch09_03_mcp_tool_to_anthropic.py` | [Tavily search server](chapters/ch09/ch09_04_mcp_tool_to_anthropic.py) |
 | `ch09_04_list_tools.py` | [ch09_04_mcp_tool_to_anthropic.py](chapters/ch09/ch09_04_mcp_tool_to_anthropic.py) |
 
 ## Chapter 10 — Single-Agent Patterns
@@ -126,7 +155,7 @@ Exercise notes: [Chapter 1](chapters/ch01/solutions.md), [Chapter 2](chapters/ch
 | `ch14_02_quality_dimension.py` | [ch14_02_quality_dimension.py](chapters/ch14/ch14_02_quality_dimension.py) |
 | `ch14_03_agent_run.py` | [ch14_03_agent_run.py](chapters/ch14/ch14_03_agent_run.py) |
 | `ch14_04_call_subordinate_agent.py` | [ch14_04_call_subordinate_agent.py](chapters/ch14/ch14_04_call_subordinate_agent.py) |
-| `ch14_05_implementation.py` | [ch14_05_llm_call_with_span.py](chapters/ch14/ch14_05_llm_call_with_span.py) |
+| `ch14_05_implementation.py` | The dashboard SQL is printed in “Cost Attribution and Operational Dashboards.” |
 | `ch14_05_llm_call_with_span.py` | [ch14_05_llm_call_with_span.py](chapters/ch14/ch14_05_llm_call_with_span.py) |
 
 ## Chapter 15 — Safety, Alignment, and Guardrails
@@ -165,7 +194,7 @@ Exercise notes: [Chapter 1](chapters/ch01/solutions.md), [Chapter 2](chapters/ch
 | `ch18_01_CanaryConfig.py` | [ch18_01_canary_config.py](chapters/ch18/ch18_01_canary_config.py) |
 | `ch18_01_canary_config.py` | [ch18_01_canary_config.py](chapters/ch18/ch18_01_canary_config.py) |
 | `ch18_02_liveness.py` | [ch18_02_liveness.py](chapters/ch18/ch18_02_liveness.py) |
-| `ch18_03_kubernetes_deployment_for_the_investment.py` | See §18.6 in the paperback for the Kubernetes manifest excerpt. |
+| `ch18_03_kubernetes_deployment_for_the_investment.py` | The Kubernetes deployment manifest is a printed configuration excerpt. |
 
 ## Chapter 19 — Computer-Use and Browser Agents
 
