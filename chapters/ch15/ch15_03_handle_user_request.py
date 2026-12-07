@@ -1,15 +1,12 @@
 """
 Chapter 15 — Safety, Alignment, and Guardrails — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch15_03_handle_user_request.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from ch15_01_guardrail_decision import GuardrailDecision, check_input
+from ch15_02_output_guardrail_result import check_output
+
 # Tested with Python 3.11, openai==1.14.0
 # Complete guardrail-wrapped financial wellness agent
 
