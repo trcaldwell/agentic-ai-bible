@@ -1,25 +1,36 @@
-"""
-Chapter 11 — Multi-Agent Systems — Example 8
-The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
+"""Offline regression tests for section 11.8.1. Run python -m pytest."""
+import pytest
+from ch11_07_legal_pipeline_production import StageFailure, run_pipeline
 
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
 
-Run:
-    python ch11_08__11_8_1_test_suite_for_the_production.py
-"""
+def unavailable(evidence):
+    raise TimeoutError("fixture timeout")
 
-_TEXT = """
-The fault tolerance policy is explicit: extraction and writing are required stages (failure aborts the pipeline), while research is optional (failure produces a memo without precedent analysis, with a logged error). This matches a reasonable business priority: a memo without precedents is better than no memo, but a memo without extracted facts or written prose is not useful. The policy is encoded in the code, not in the model's judgment.
 
-The metrics collected by `StageMetrics` are the minimum I consider necessary for any production pipeline: per-stage latency, attempt count, and token usage. These three numbers, logged for every run, let the team answer the questions that matter most in production: which stage is slowest, which stage is most likely to retry, and which stage is consuming the most of the API budget.
+def workers():
+    return {
+        "extract": lambda evidence: ([evidence["document"]], 2),
+        "research": lambda evidence: (["fixture citation"], 3),
+        "write": lambda evidence: ((evidence["extract"], evidence.get("research", [])), 4),
+    }
 
-### 11.8.1 Test suite for the production pipeline
 
-The following tests cover the happy path, the optional-stage degradation path, and the required-stage failure path. They use a mock worker function so that the tests run without live API calls.
-"""
+def test_happy_path():
+    memo, stages = run_pipeline("sample", workers())
+    assert memo == (["sample"], ["fixture citation"])
+    assert [s.input_tokens for s in stages] == [2, 3, 4]
+    assert all(s.success and s.attempts == 1 for s in stages)
 
-if __name__ == '__main__':
-    print(_TEXT)
+
+def test_optional_stage_can_degrade():
+    memo, stages = run_pipeline("sample", {**workers(), "research": unavailable})
+    assert memo == (["sample"], [])
+    assert stages[1].attempts == 2 and not stages[1].success
+
+
+@pytest.mark.parametrize("required", ["extract", "write"])
+def test_required_failure_stops(required):
+    with pytest.raises(StageFailure) as failure:
+        run_pipeline("sample", {**workers(), required: unavailable})
+    assert failure.value.metrics[-1].stage == required
+    assert failure.value.metrics[-1].attempts == 2

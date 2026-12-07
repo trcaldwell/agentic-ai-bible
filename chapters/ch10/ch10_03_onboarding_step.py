@@ -1,14 +1,8 @@
 """
 Chapter 10 — Single-Agent Patterns — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch10_03_OnboardingStep.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch10_step_machine.py (fragment)
 from dataclasses import dataclass, field
@@ -60,12 +54,5 @@ def get_step_prompt(state: OnboardingState) -> str:
     context = "\n".join(collected) if collected else "No information collected yet."
     instruction = step_instructions.get(state.current_step, "Continue onboarding.")
     return f"You are an onboarding assistant. Current step: {state.current_step.value}.\nCollected so far:\n{context}\nInstruction: {instruction}"
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = get_step_prompt(None)
-        print(result)
+if __name__ == "__main__":
+    print(get_step_prompt(OnboardingState()))

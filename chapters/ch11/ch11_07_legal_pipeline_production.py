@@ -1,25 +1,61 @@
+"""Section 11.8. Required and optional stages with per-stage measurements.
+
+Worker functions receive the available evidence and return (output, input_tokens).
+The demonstration uses synthetic case records and runs offline.
 """
-Chapter 11 — Multi-Agent Systems — Example 7
-The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
+from dataclasses import dataclass
+from time import perf_counter
 
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
 
-Run:
-    python ch11_07__11_8_worked_example_supervisor_worker.py
-"""
+@dataclass
+class StageMetrics:
+    stage: str
+    attempts: int = 0
+    elapsed_seconds: float = 0.0
+    input_tokens: int = 0
+    success: bool = False
+    error: str = ""
 
-_TEXT = """
-Inter-agent message passing is the second concern. Agents communicate by passing messages, and those messages must be typed, versioned, and validated. A message that an extractor agent sends to a researcher agent should have a defined schema that both sides agree on, and the schema should be enforced at the boundary. Untyped free-form messages between agents are a source of bugs that are invisible until a specific combination of inputs produces a malformed message that the receiving agent cannot parse.
 
-Fault tolerance is the third. In a multi-agent system with N agents, the probability that at least one agent fails on any given run is higher than in a single-agent system. The system must define what happens when an agent fails: does the pipeline abort, does it retry the failed agent, does it produce partial results, or does it escalate to a human? Each of these choices has tradeoffs, and the right choice depends on the task's error tolerance and the failure's reversibility. Define the fault tolerance policy before you deploy; discovering it ad hoc in production is painful.
+class StageFailure(RuntimeError):
+    def __init__(self, metrics):
+        super().__init__(f"Required stage failed: {metrics[-1].stage}")
+        self.metrics = metrics
 
-## 11.8 Worked example: supervisor-worker for legal document analysis
 
-The following example extends the supervisor-worker code from section 11.2 with the fault tolerance and shared state management infrastructure that a production deployment requires. I have also added metrics collection, which is the most common missing piece when teams move from prototype pipelines to production ones.
-"""
+def run_pipeline(document, workers, max_attempts=2):
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be positive")
+    evidence = {"document": document}
+    metrics = []
+    for name in ("extract", "research", "write"):
+        stage = StageMetrics(name)
+        metrics.append(stage)
+        start = perf_counter()
+        for attempt in range(1, max_attempts + 1):
+            stage.attempts = attempt
+            try:
+                output, tokens = workers[name](evidence.copy())
+            except (TimeoutError, ConnectionError) as error:
+                stage.error = str(error)
+                continue
+            stage.input_tokens = tokens
+            stage.success = True
+            stage.error = ""
+            evidence[name] = output
+            break
+        stage.elapsed_seconds = perf_counter() - start
+        if not stage.success and name != "research":
+            raise StageFailure(metrics)
+    return evidence["write"], metrics
 
-if __name__ == '__main__':
-    print(_TEXT)
+
+if __name__ == "__main__":
+    workers = {
+        "extract": lambda data: ([data["document"]], 0),
+        "research": lambda data: ([], 0),
+        "write": lambda data: ("Recorded fact: " + data["extract"][0], 0),
+    }
+    memo, metrics = run_pipeline("Delivery signed on 4 May.", workers)
+    print(memo)
+    print([(stage.stage, stage.attempts, stage.success) for stage in metrics])

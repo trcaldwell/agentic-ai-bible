@@ -1,19 +1,20 @@
-# Chapter 12 — Human-in-the-Loop
-
-Code examples from Chapter 12 — Human-in-the-Loop of *The Agentic AI Bible*.
+# Chapter 12 — Human-in-the-Loop and Human-on-the-Loop
 
 ## Files
 
-- `ch12_01_HumanReviewRequest.py`
-- `ch12_02_AgentRunState.py`
-- `ch12_03_review_queue_page.py`
-- `ch12_04_log_event.py`
-- `ch12_05_ReviewRecord.py`
-- `ch12_06_HITLRequest.py`
+- [ch12_01_human_review_request.py](ch12_01_human_review_request.py)
+- [ch12_02_agent_run_state.py](ch12_02_agent_run_state.py)
+- [ch12_03_review_queue_page.py](ch12_03_review_queue_page.py)
+- [ch12_04_hotl_monitor.py](ch12_04_hotl_monitor.py)
+- [ch12_05_review_record.py](ch12_05_review_record.py)
+- [ch12_06_hitl_request.py](ch12_06_hitl_request.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install fastapi numpy
 ```

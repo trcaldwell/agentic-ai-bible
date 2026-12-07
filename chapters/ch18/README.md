@@ -1,15 +1,16 @@
-# Chapter 18 — Deployment and SRE
-
-Code examples from Chapter 18 — Deployment and SRE of *The Agentic AI Bible*.
+# Chapter 18 — Deployment Patterns and SRE for Agents
 
 ## Files
 
-- `ch18_01_CanaryConfig.py`
-- `ch18_02_liveness.py`
+- [ch18_01_canary_config.py](ch18_01_canary_config.py)
+- [ch18_02_liveness.py](ch18_02_liveness.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install flask redis requests
 ```

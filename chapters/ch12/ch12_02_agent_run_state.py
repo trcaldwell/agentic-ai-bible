@@ -1,14 +1,8 @@
 """
 Chapter 12 — Human-in-the-Loop — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch12_02_AgentRunState.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch12_async_hitl.py
 # Async HITL with webhook-based review queue.

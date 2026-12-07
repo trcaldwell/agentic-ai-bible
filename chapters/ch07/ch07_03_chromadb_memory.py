@@ -1,14 +1,8 @@
 """
 Chapter 7 — Memory — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch07_03__doc_id.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # requires ANTHROPIC_API_KEY
 # pip install chromadb anthropic

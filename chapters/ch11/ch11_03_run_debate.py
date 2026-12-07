@@ -1,15 +1,12 @@
 """
 Chapter 11 — Multi-Agent Systems — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch11_03_run_debate.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+import json
+from ch11_01_supervisor_worker import run_worker
+
 # ch11_debate.py (fragment)
 
 def run_debate(question: str, n_debaters: int = 2) -> str:

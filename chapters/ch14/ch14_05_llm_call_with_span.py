@@ -1,14 +1,8 @@
 """
 Chapter 14 — Observability, Tracing, and Evaluation — Example 5
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch14_05_llm_call_with_span.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # requires ANTHROPIC_API_KEY
 # pip install anthropic opentelemetry-sdk

@@ -1,15 +1,11 @@
 """
 Chapter 15 — Safety, Alignment, and Guardrails — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch15_02_OutputGuardrailResult.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from dataclasses import dataclass
+
 # Tested with Python 3.11, openai==1.14.0
 # Output guardrail stack: policy compliance + factual grounding + format validation
 

@@ -1,14 +1,8 @@
 """
 Chapter 9 — Model Context Protocol — Example 4
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch09_04_list_tools.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch09_search_server.py -- MCP server wrapping Tavily search
 # Tested against mcp[cli]>=1.5.0, tavily-python>=0.5, as of April 2026.
@@ -59,6 +53,11 @@ async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
         return [types.TextContent(type="text", text=json.dumps(trimmed))]
     return [types.TextContent(type="text", text=json.dumps({"error": f"Unknown tool: {name}"}))]
 
-
 if __name__ == "__main__":
-    asyncio.run(stdio_server(app))
+    import asyncio
+
+    async def serve():
+        async with stdio_server() as (reader, writer):
+            await app.run(reader, writer, app.create_initialization_options())
+
+    asyncio.run(serve())

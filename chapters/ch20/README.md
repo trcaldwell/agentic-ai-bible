@@ -1,16 +1,17 @@
-# Chapter 20 — Coding Agents
-
-Code examples from Chapter 20 — Coding Agents of *The Agentic AI Bible*.
+# Chapter 20 — Coding Agents: How Claude Code, Cursor, and Devin Actually Work
 
 ## Files
 
-- `ch20_01_extract_python_symbols.py`
-- `ch20_02_execute_tool.py`
-- `ch20_03_SandboxResult.py`
+- [ch20_01_extract_python_symbols.py](ch20_01_extract_python_symbols.py)
+- [ch20_02_execute_tool.py](ch20_02_execute_tool.py)
+- [ch20_03_run_in_sandbox.py](ch20_03_run_in_sandbox.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install tree-sitter tree-sitter-python
 ```

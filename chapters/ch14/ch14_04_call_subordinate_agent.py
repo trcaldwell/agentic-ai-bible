@@ -1,14 +1,8 @@
 """
 Chapter 14 — Observability, Tracing, and Evaluation — Example 4
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch14_04_call_subordinate_agent.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # Tested with Python 3.11, opentelemetry-sdk==1.22.0, requests==2.31.0
 # Trace context propagation for multi-agent systems
@@ -17,6 +11,7 @@ from opentelemetry import trace, propagate
 from opentelemetry.propagators.textmap import DefaultTextMapPropagator
 import requests
 
+tracer = trace.get_tracer(__name__)
 propagator = DefaultTextMapPropagator()
 
 
@@ -84,12 +79,5 @@ def receive_task_with_context(request_headers: dict, task: dict) -> str:
         # Execute the actual agent work here
         result = "Subordinate agent result"
         return result
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = call_subordinate_agent(task='Summarize AI news', context={})
-        print(result)
+if __name__ == "__main__":
+    print(receive_task_with_context({}, {"task": "fixture"}))

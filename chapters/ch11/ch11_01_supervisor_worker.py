@@ -1,14 +1,8 @@
 """
 Chapter 11 — Multi-Agent Systems — Example 1
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch11_01_run_worker.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch11_supervisor_worker.py
 # Tested against Claude Sonnet 4.6, Anthropic SDK 0.49.0, April 2026.
@@ -17,7 +11,7 @@ Run:
 import json
 import anthropic
 
-client = anthropic.Anthropic()
+
 
 EXTRACTOR_SYSTEM = """You are a legal document analyst.
 Given a document excerpt, extract key facts relevant to the case.
@@ -32,18 +26,13 @@ WRITER_SYSTEM = """You are a legal memo writer.
 Given extracted facts and relevant precedents, draft a concise case summary memo.
 The memo should be 3-5 paragraphs, structured as: Background, Key Facts, Relevant Precedents, Analysis."""
 
-SUPERVISOR_SYSTEM = """You are a legal pipeline supervisor.
-Your job is to coordinate three specialists: extractor, researcher, and writer.
-For each task:
-1. Assign the document to the extractor
-2. Assign the extracted facts to the researcher
-3. Assign facts + precedents to the writer
-4. Return the final memo
-You coordinate; you do not execute tool calls directly."""
+SUPERVISOR_SYSTEM = """Choose the next specialist from allowed. Extract first.
+Request research only when it would help the memo. Choose writer to finish.
+Return one JSON object with the key next and the chosen worker name."""
 
 def run_worker(system: str, user_message: str, model: str = "claude-sonnet-4-6-20250514") -> str:
     """Run a single worker agent and return its output."""
-    response = client.messages.create(
+    response = anthropic.Anthropic().messages.create(
         model=model,
         max_tokens=2048,
         system=system,
@@ -51,49 +40,30 @@ def run_worker(system: str, user_message: str, model: str = "claude-sonnet-4-6-2
     )
     return response.content[0].text
 
-def run_supervisor_pipeline(document_text: str) -> str:
-    """Run the full supervisor-worker pipeline on a document."""
-    # Step 1: Extract facts
-    print("Supervisor: dispatching to extractor...")
-    extraction_result = run_worker(
-        EXTRACTOR_SYSTEM,
-        f"Extract key facts from this document:\n\n{document_text[:4000]}"  # truncate for demo
-    )
+def run_supervisor_pipeline(document_text: str, *, worker=None) -> str:
+    """Let the supervisor choose a permitted worker from the evidence so far."""
+    worker = worker or run_worker
+    state = {"document": document_text[:4000]}
+    roles = {"extractor": EXTRACTOR_SYSTEM, "researcher": RESEARCHER_SYSTEM,
+             "writer": WRITER_SYSTEM}
+    for _ in range(3):
+        if "extractor" not in state:
+            allowed = ["extractor"]
+        elif "researcher" not in state:
+            allowed = ["researcher", "writer"]
+        else:
+            allowed = ["writer"]
+        request = json.dumps({"allowed": allowed, "state": state})
+        decision = json.loads(worker(SUPERVISOR_SYSTEM, request))
+        role = decision.get("next")
+        if role not in allowed:
+            raise ValueError(f"Supervisor selected an unavailable worker: {role!r}")
+        result = worker(roles[role], json.dumps(state))
+        if role == "writer":
+            return result
+        state[role] = json.loads(result)
+    raise RuntimeError("Supervisor exceeded its dispatch budget")
 
-    # Validate extractor output
-    try:
-        facts_data = json.loads(extraction_result)
-        facts = facts_data.get("facts", [])
-    except json.JSONDecodeError:
-        facts = [{"fact": extraction_result, "source": "document", "relevance": "high"}]
 
-    # Step 2: Research precedents based on extracted facts
-    print(f"Supervisor: dispatching {len(facts)} facts to researcher...")
-    research_result = run_worker(
-        RESEARCHER_SYSTEM,
-        f"Find relevant precedents for these case facts:\n{json.dumps(facts, indent=2)}"
-    )
-
-    try:
-        precedents_data = json.loads(research_result)
-        precedents = precedents_data.get("precedents", [])
-    except json.JSONDecodeError:
-        precedents = [{"name": "General principles", "relevance": research_result[:200], "principle": "See analysis"}]
-
-    # Step 3: Write the memo
-    print(f"Supervisor: dispatching to writer with {len(precedents)} precedents...")
-    memo = run_worker(
-        WRITER_SYSTEM,
-        f"Write a case summary memo from these inputs:\n\nFACTS:\n{json.dumps(facts, indent=2)}\n\nPRECEDENTS:\n{json.dumps(precedents, indent=2)}"
-    )
-
-    return memo
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = run_worker('Summarize recent AI news')
-        print(result)
+if __name__ == "__main__":
+    print(run_supervisor_pipeline("Illustrative record: delivery accepted on 4 May."))

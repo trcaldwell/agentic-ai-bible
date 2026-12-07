@@ -1,15 +1,16 @@
 # Chapter 19 — Computer-Use and Browser Agents
 
-Code examples from Chapter 19 — Computer-Use and Browser Agents of *The Agentic AI Bible*.
-
 ## Files
 
-- `ch19_01_capture_screenshot.py`
-- `ch19_02_PricingResult.py`
+- [ch19_01_capture_screenshot.py](ch19_01_capture_screenshot.py)
+- [ch19_02_pricing_result.py](ch19_02_pricing_result.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install playwright
 ```

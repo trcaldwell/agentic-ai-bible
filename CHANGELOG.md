@@ -3,6 +3,13 @@
 All notable changes to the companion repository are documented here.
 Format: [Date] — [Change description] — [Affected files]
 
+## 2026-12-07 — Revised paperback
+
+- Added the three offline Chapter 21 cases and expected traces.
+- Repaired the Python test matrix and restored collection of the returns and pipeline tests.
+- Implemented the Chapter 11 handoff, pipeline, message and supervisor examples.
+- Matched chapter navigation and filenames to the paperback.
+
 ## 2026-04-25 — Initial release
 - Repository initialized with all chapter code from Revised Edition 2026
 - Pinned requirements: anthropic==0.49.0, openai==1.30.0

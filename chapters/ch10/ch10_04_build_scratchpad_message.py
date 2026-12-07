@@ -1,14 +1,8 @@
 """
 Chapter 10 — Single-Agent Patterns — Example 4
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch10_04_build_scratchpad_message.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch10_scratchpad.py (fragment)
 

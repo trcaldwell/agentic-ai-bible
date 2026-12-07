@@ -1,15 +1,16 @@
 # Chapter 5 — LLMs as Reasoning Engines
 
-Code examples from Chapter 5 — LLMs as Reasoning Engines of *The Agentic AI Bible*.
-
 ## Files
 
-- `ch05_01_run_research_agent.py`
-- `ch05_02_classify_relevance.py`
+- [ch05_01_run_research_agent.py](ch05_01_run_research_agent.py)
+- [ch05_02_classify_relevance.py](ch05_02_classify_relevance.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install tavily-python
 ```

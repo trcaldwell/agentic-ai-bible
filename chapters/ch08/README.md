@@ -1,17 +1,18 @@
 # Chapter 8 — Planning and Decomposition
 
-Code examples from Chapter 8 — Planning and Decomposition of *The Agentic AI Bible*.
-
 ## Files
 
-- `ch08_01_CompanyEvent.py`
-- `ch08_02_run_tests.py`
-- `ch08_03_create_plan.py`
-- `ch08_04_StageStatus.py`
+- [ch08_01_company_event.py](ch08_01_company_event.py)
+- [ch08_02_run_tests.py](ch08_02_run_tests.py)
+- [ch08_03_create_plan.py](ch08_03_create_plan.py)
+- [ch08_04_stage_status.py](ch08_04_stage_status.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install tavily-python
 ```

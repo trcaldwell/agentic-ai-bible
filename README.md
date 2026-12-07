@@ -1,93 +1,42 @@
-# The Agentic AI Bible — Companion Code Repository
+# The Agentic AI Bible
 
-This repository contains all code examples, exercise solutions, and supplementary
-materials for *The Agentic AI Bible* (Revised & Expanded Edition, 2026)
-by Jordan Caldwell.
+Companion examples for the revised paperback by **Thomas R. Caldwell**.
 
-## Repository Structure
+## Start with a working agent loop
 
-```
-.
-├── chapters/
-│   ├── ch01/   # Chapter 1: What Is an Agent?
-│   ├── ch02/   # Chapter 2: A Brief History of Autonomous Systems
-│   ├── ch03/   # Chapter 3: The Agent Loop
-│   ├── ch04/   # Chapter 4: The Research Agent
-│   ├── ch05/   # Chapter 5: LLMs as Reasoning Engines
-│   ├── ch06/   # Chapter 6: Tool Use and Function Calling
-│   ├── ch07/   # Chapter 7: Memory
-│   ├── ch08/   # Chapter 8: Planning and Decomposition
-│   ├── ch09/   # Chapter 9: Model Context Protocol (MCP)
-│   ├── ch10/   # Chapter 10: Single-Agent Patterns
-│   ├── ch11/   # Chapter 11: Multi-Agent Systems
-│   ├── ch12/   # Chapter 12: Human-in-the-Loop
-│   ├── ch13/   # Chapter 13: Long-Running Agents
-│   ├── ch14/   # Chapter 14: Observability and Evaluation
-│   ├── ch15/   # Chapter 15: Safety and Guardrails
-│   ├── ch16/   # Chapter 16: Security
-│   ├── ch17/   # Chapter 17: Cost and Performance
-│   ├── ch18/   # Chapter 18: Deployment and SRE
-│   ├── ch19/   # Chapter 19: Computer-Use Agents
-│   ├── ch20/   # Chapter 20: Coding Agents
-│   └── ch21/   # Chapter 21: Case Studies
-├── appendix_d/ # Appendix D: Production Research Agent
-├── resources/  # Shared utilities, prompts, helpers
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── requirements.txt
-├── CHANGELOG.md
-└── README.md
+From the repository root, run these commands with Python 3.11 or 3.12. All three cases use synthetic data and the Python standard library. The default runs need no account, network or API key.
+
+```sh
+python chapters/ch21/support.py
+python chapters/ch21/research.py
+python chapters/ch21/alerts.py
 ```
 
-## Setup
+| Paperback | Reader exercise | What to check |
+| --- | --- | --- |
+| §21.2, p. 249 | Return eligibility | At 30 days the order qualifies. At 31 it falls outside the window. |
+| §21.3, p. 250 | Source corroboration | Two publications quoting one release count as one origin. |
+| §21.4, p. 251 | Alert redelivery | Two deliveries of e7 produce one SQLite queue row. |
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+See the [Chapter 21 instructions](chapters/ch21/README.md) for all nine expected outputs and the optional Ollama adapter.
+
+## Find a listing
+
+Use the [chapter directories](chapters) and the [paperback filename guide](PAPERBACK.md). Chapter directories include offline demonstrations, integration examples and excerpts. Hosted listings may need provider credentials, an available model and the external services described in the chapter. Appendix D contains usage notes from the earlier edition.
+
+## Run the checks
+
+Create and activate a virtual environment, then run these commands from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip check
+python -m compileall -q chapters appendix_d tests
+python -m pytest -q
 ```
 
-## Requirements
-
-See `requirements.txt` for pinned dependencies. All examples are tested against
-the versions listed there. Check `CHANGELOG.md` for updates when newer versions
-of model APIs or SDKs introduce breaking changes.
-
-## Running Examples
-
-Each chapter directory contains:
-- Named Python files matching the `chNN_*.py` pattern used in the book
-- An `exercises/` subdirectory with exercise solutions
-- A `README.md` describing what each file demonstrates
-
-Example:
-```bash
-cd chapters/ch05
-python ch05_model_comparison.py
-```
-
-## Keeping Up to Date
-
-This repository is updated monthly to track breaking changes in:
-- Anthropic SDK (`anthropic`)
-- Model API versions and capability changes
-- Framework releases (LangGraph, AutoGen, Pydantic-AI)
-- MCP SDK updates
-
-Watch this repository or check `CHANGELOG.md` before running examples in production.
-
-## Issues and Contributions
-
-Found a broken example? Open an issue with:
-1. The file path and line number
-2. The error message
-3. Your Python version and `pip list` output
-
-Pull requests for bug fixes and updated dependency pins are welcome.
+GitHub Actions runs the offline checks on Python 3.11 and 3.12. The suite covers the returns state machine, multi-agent coordination, required and optional pipeline stages, and the nine printed Chapter 21 outcomes. Live model, database and browser integrations require separate setup.
 
 ## License
 
-Code examples are MIT licensed. See LICENSE file.
-Book text and diagrams are copyright Jordan Caldwell, all rights reserved.
+The code examples are MIT licensed. Book text and diagrams are copyright Thomas R. Caldwell.

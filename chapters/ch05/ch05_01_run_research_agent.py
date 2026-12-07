@@ -1,14 +1,8 @@
 """
 Chapter 5 — LLMs as Reasoning Engines — Example 1
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch05_01_run_research_agent.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch05_model_profile.py
 # Tested against Claude Haiku 3.5, Claude Sonnet 4.6, Claude Opus 4.1,
@@ -126,5 +120,5 @@ if __name__ == '__main__':
         print('Set ANTHROPIC_API_KEY env var to run this example.')
         print('  export ANTHROPIC_API_KEY=your_key_here')
     else:
-        result = run_research_agent('What are the latest trends in AI?')
+        result = run_research_agent(os.environ['ANTHROPIC_MODEL'], 'Apple')
         print(result)

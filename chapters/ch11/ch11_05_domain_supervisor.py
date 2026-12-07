@@ -1,14 +1,8 @@
 """
 Chapter 11 — Multi-Agent Systems — Example 5
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch11_05_review_file.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch11_hierarchical.py (fragment)
 # Two-level hierarchy: coordinator -> domain supervisors -> workers
@@ -17,7 +11,7 @@ import json
 import concurrent.futures
 import anthropic
 
-client = anthropic.Anthropic()
+
 
 CORRECTNESS_SYSTEM = (
     "You are a code correctness reviewer. Given source code, identify bugs, "
@@ -54,7 +48,7 @@ def review_file(file_path: str, file_content: str) -> dict:
 
 def run_worker(system_prompt: str, user_message: str) -> dict:
     """Call Claude with a system prompt and return parsed JSON response."""
-    response = client.messages.create(
+    response = anthropic.Anthropic().messages.create(
         model="claude-opus-4-5",
         max_tokens=1024,
         system=system_prompt,
@@ -67,11 +61,14 @@ def run_worker(system_prompt: str, user_message: str) -> dict:
         return {"raw": response.content[0].text}
 
 
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = review_file('example.py', 'def hello():\n    return 42\n')
-        print(result)
+def review_domains(domains: dict[str, dict[str, str]]) -> dict:
+    """The coordinator receives one domain summary per domain."""
+    summaries = {}
+    for domain, files in domains.items():
+        reports = [review_file(path, source) for path, source in files.items()]
+        summaries[domain] = run_worker(DOMAIN_SUPERVISOR_SYSTEM, json.dumps(reports))
+    return summaries
+
+
+if __name__ == "__main__":
+    print(review_domains({"billing": {"total.py": "def total(items): return sum(items)"}}))

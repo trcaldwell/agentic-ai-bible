@@ -1,14 +1,8 @@
 """
 Chapter 8 — Planning and Decomposition — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch08_02_run_tests.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch08_tot_code.py
 # Tested against Claude Sonnet 4.6 (claude-sonnet-4-6-20250514),
@@ -99,5 +93,5 @@ if __name__ == '__main__':
         print('Set ANTHROPIC_API_KEY env var to run this example.')
         print('  export ANTHROPIC_API_KEY=your_key_here')
     else:
-        result = run_tests('def add(a, b): return a + b')
+        result = run_tests('def add(a, b): return a + b', 'assert add(2, 3) == 5')
         print(result)

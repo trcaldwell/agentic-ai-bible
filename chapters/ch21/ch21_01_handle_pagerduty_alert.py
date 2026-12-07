@@ -139,13 +139,5 @@ Please assemble the incident response context."""
         messages.append({"role": "user", "content": tool_results})
 
     return {"error": "Incident summary generation failed"}
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        alert = {'id': 'INC001', 'severity': 'high', 'summary': 'DB CPU spike', 'service': 'api'}
-        result = handle_pagerduty_alert(alert)
-        print(result)
+if __name__ == "__main__":
+    print("Archived hosted integration. For the offline alert case, run python alerts.py.")
