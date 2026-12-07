@@ -1,14 +1,8 @@
 """
 Chapter 13 — Long-Running and Async Agents — Example 4
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch13_04_make_idempotency_key.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # Tested with Python 3.11, hashlib (stdlib)
 # Idempotency key generation and gated external write pattern
@@ -81,7 +75,7 @@ class IdempotentWriteTracker:
 
 
 # Usage in a stage that sends notification emails
-def notify_stakeholders(run_id: str, stage: str, message: str, tracker: IdempotentWriteTracker):
+def notify_stakeholders(run_id: str, stage: str, message: str, tracker: IdempotentWriteTracker, *, send_email):
     key = make_idempotency_key(run_id, stage, sequence=0)
     result, is_new = tracker.execute_once(
         key,

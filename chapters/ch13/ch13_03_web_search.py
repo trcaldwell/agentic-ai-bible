@@ -1,15 +1,13 @@
 """
 Chapter 13 — Long-Running and Async Agents — Example 3
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch13_03_web_search.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from typing import Any
+from openai import RateLimitError
+from ch13_01_checkpoint import CheckpointManager, Checkpoint
+
 # Tested with Python 3.11, openai==1.14.0, requests==2.31.0
 # Multi-day research agent with checkpoint/resume
 # Requires: CheckpointManager from earlier in this chapter

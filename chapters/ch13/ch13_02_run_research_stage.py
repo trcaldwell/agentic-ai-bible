@@ -1,15 +1,11 @@
 """
 Chapter 13 — Long-Running and Async Agents — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch13_02_run_research_stage.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
+from ch13_01_checkpoint import CheckpointManager, Checkpoint
+
 # Tested with Python 3.11, celery==5.3.4, redis==5.0.1, openai==1.14.0
 # Async agent execution with Celery and checkpointing
 
@@ -139,12 +135,5 @@ def run_research_stage(
         checkpoint_mgr.save(cp)
         # Celery will handle retry logic based on max_retries
         raise self.retry(exc=exc)
-
-if __name__ == '__main__':
-    import os
-    if not os.getenv('ANTHROPIC_API_KEY'):
-        print('Set ANTHROPIC_API_KEY env var to run this example.')
-        print('  export ANTHROPIC_API_KEY=your_key_here')
-    else:
-        result = run_research_stage('Quantum computing advances')
-        print(result)
+if __name__ == "__main__":
+    print("Start a Celery worker for this module and submit a stage with its run ID and inputs.")
