@@ -1,16 +1,17 @@
-# Chapter 7 — Memory
-
-Code examples from Chapter 7 — Memory of *The Agentic AI Bible*.
+# Chapter 7 — Memory: Short-term, Long-term, Episodic, Semantic
 
 ## Files
 
-- `ch07_01_query_competitors.py`
-- `ch07_02_retrieve_episodic.py`
-- `ch07_03__doc_id.py`
+- [ch07_01_query_competitors.py](ch07_01_query_competitors.py)
+- [ch07_02_retrieve_episodic.py](ch07_02_retrieve_episodic.py)
+- [ch07_03_chromadb_memory.py](ch07_03_chromadb_memory.py)
 
-## Setup
+See the [paperback filename guide](../../PAPERBACK.md) for alternate printed names.
 
-```bash
-pip install -r ../../requirements.txt
-export ANTHROPIC_API_KEY=your_key_here
+## Additional packages
+
+Install the [core requirements](../../requirements.txt) first. Depending on the listing, additional imports in this chapter use the following distributions.
+
+```sh
+python -m pip install chromadb neo4j tavily-python
 ```

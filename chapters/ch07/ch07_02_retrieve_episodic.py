@@ -1,14 +1,8 @@
 """
 Chapter 7 — Memory — Example 2
 The Agentic AI Bible (Revised & Expanded Edition 2026)
-Companion repository: github.com/agentic-ai-bible/code
-
-Setup:
-    pip install -r requirements.txt
-    export ANTHROPIC_API_KEY=your_key_here
-
-Run:
-    python ch07_02_retrieve_episodic.py
+Companion repository: github.com/trcaldwell/agentic-ai-bible
+See this directory’s README.md for setup and listing notes.
 """
 # ch07_memory_agent.py
 # Tested against Claude Sonnet 4.6 (claude-sonnet-4-6-20250514),
@@ -152,5 +146,5 @@ def run_research_session(user_message: str, user_id: str) -> str:
     return "Session exceeded iteration budget."
 
 if __name__ == '__main__':
-    result = retrieve_episodic('example task query')
+    result = retrieve_episodic('example task query', 'demo-user')
     print(result)
